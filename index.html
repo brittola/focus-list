@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>FocusList — Gerenciamento de Atividades</title>
+	<link rel="stylesheet" type="text/css" href="./style.css">
+</head>
+
+<body>
+	<div class="app">
+		<!-- SIDEBAR -->
+		<aside class="sidebar">
+			<div class="brand">
+				<div class="logo">FL</div>
+				<div>
+					<div style="font-weight:800">FocusList</div>
+					<div class="subtle" style="font-size:13px">Sala 5 • Grupo</div>
+				</div>
+			</div>
+
+			<nav>
+				<a href="#home" class="nav-link active" id="link-home">🏠 Início</a>
+				<a href="#timer" class="nav-link" id="link-timer">⏱️ Timer</a>
+				<a href="#stats" class="nav-link" id="link-stats">📊 Estatísticas</a>
+				<a href="#settings" class="nav-link" id="link-settings">⚙️ Configurações</a>
+			</nav>
+
+			<!-- modal open (checkbox hack) -->
+			<label for="modal-toggle" class="new-btn">+ Nova Atividade</label>
+		</aside>
+
+		<!-- MAIN -->
+		<main>
+			<!-- header -->
+			<header class="app-header">
+				<div>
+					<div class="page-title" id="app-title">FocusList</div>
+					<div class="subtle">Gerencie suas atividades com foco e produtividade</div>
+				</div>
+			</header>
+
+			<!-- ===== SECTIONS (using :target for navigation simulation) ===== -->
+			<section id="home" class="column">
+				<div class="card">
+					<div style="display:flex; justify-content:space-between; align-items:center;">
+						<div>
+							<div style="font-weight:800; font-size:18px" id="home-title">Atividades</div>
+							<div class="subtle" style="font-size:13px">Lista das suas tarefas e controle rápido</div>
+						</div>
+					</div>
+
+					<hr style="margin:12px 0;border:none;border-top:1px solid var(--glass)">
+
+					<div class="task-list">
+						<!-- Task 1 - em andamento -->
+						<article class="task-card">
+							<div class="task-left">
+								<div class="status-dot" style="background:linear-gradient(45deg,#60a5fa,#2563eb)"></div>
+								<div class="task-info">
+									<div class="task-title">Estudar Estatística</div>
+									<div class="task-meta">Categoria: Estudo • Prioridade: Alta</div>
+								</div>
+							</div>
+							<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+								<div class="task-meta">00:12:43</div>
+								<div class="task-actions">
+									<button class="btn" title="Pausar">⏸️ Pausar</button>
+									<button class="btn positive" title="Concluir">✅ Concluir</button>
+								</div>
+							</div>
+						</article>
+
+						<!-- Task 2 - inativa -->
+						<article class="task-card">
+							<div class="task-left">
+								<div class="status-dot" style="background:#9ca3af"></div>
+								<div class="task-info">
+									<div class="task-title">Limpar o quarto</div>
+									<div class="task-meta">Categoria: Pessoal • Sem prioridade</div>
+								</div>
+							</div>
+							<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+								<div class="task-meta">00:00:00</div>
+								<div class="task-actions">
+									<button class="btn" title="Iniciar">▶️ Iniciar</button>
+									<button class="btn ghost" title="Excluir">🗑️ Excluir</button>
+								</div>
+							</div>
+						</article>
+
+						<!-- Task 3 - concluída -->
+						<article class="task-card">
+							<div class="task-left">
+								<div class="status-dot" style="background:linear-gradient(45deg,#34d399,#10b981)"></div>
+								<div class="task-info">
+									<div class="task-title">Ler artigo</div>
+									<div class="task-meta">Concluída há 2h • 01:02:34</div>
+								</div>
+							</div>
+							<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+								<div class="task-actions">
+									<button class="btn ghost" title="Ver detalhes">👁️ Ver</button>
+								</div>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- Timer -->
+			<section id="timer" class="column" style="display:none">
+				<div class="card">
+					<div style="display:flex; justify-content:space-between; align-items:center;">
+						<div>
+							<div class="page-title" id="timer-title">Timer de Foco</div>
+							<div class="subtle">Modo foco — concentrar-se em uma tarefa</div>
+						</div>
+						<div class="subtle">Atividade atual: Estudar Estatística</div>
+					</div>
+
+					<div style="margin-top:18px;" class="timer-center">
+						<div class="timer-title">Estudando: Revisar prova de POO</div>
+						<div class="clock">25:00</div>
+						<div class="timer-controls">
+							<button class="btn warn">⏸️ Pausar</button>
+							<button class="btn primary">▶️ Retomar</button>
+							<button class="btn positive">✅ Concluir</button>
+						</div>
+						<div class="subtle">Ao finalizar, será sugerido descanso de 5 minutos.</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Statistics -->
+			<section id="stats" class="column" style="display:none">
+				<div class="card">
+					<div style="display:flex; justify-content:space-between; align-items:center;">
+						<div>
+							<div class="page-title" id="stats-title">Estatísticas</div>
+							<div class="subtle">Resumo semanal e por categoria</div>
+						</div>
+						<div class="subtle">Semana atual</div>
+					</div>
+
+					<div style="margin-top:14px" class="stats-grid">
+						<div class="stat-card card">
+							<div class="stat-main">
+								<div class="stat-label">Atividades Concluídas</div>
+								<div class="stat-number" id="total-activities">0</div>
+								<div class="stat-period" id="activities-period">Esta semana</div>
+							</div>
+							<div class="stat-details" id="categories-breakdown">
+								<!-- Será preenchido dinamicamente -->
+							</div>
+						</div>
+
+						<div class="stat-card card">
+							<div class="stat-main">
+								<div class="stat-label">Tempo Total Focado</div>
+								<div class="stat-number" id="total-time">0h 0m</div>
+								<div class="stat-period" id="time-period">Esta semana</div>
+							</div>
+							<div class="stat-details">
+								<div class="stat-item">
+									<span class="stat-category">Média diária</span>
+									<span class="stat-value" id="daily-average">0min</span>
+								</div>
+								<div class="stat-item">
+									<span class="stat-category">Sessões completadas</span>
+									<span class="stat-value" id="completed-sessions">0</span>
+								</div>
+								<div class="stat-item">
+									<span class="stat-category">Tempo por sessão</span>
+									<span class="stat-value" id="avg-session-time">0min</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="card" style="margin-top:8px;">
+							<div style="display:flex; gap:8px;">
+								<button class="btn" id="export-activities">📤 Exportar Atividades</button>
+								<button class="btn" id="import-activities">📥 Importar Atividades</button>
+								<button class="btn ghost" id="clear-history">🧹 Limpar Histórico</button>
+							</div>
+							<input type="file" id="file-input" accept=".json" style="display: none;">
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Settings -->
+			<section id="settings" class="column" style="display:none">
+				<div class="card">
+					<div style="display:flex; justify-content:space-between; align-items:center;">
+						<div>
+							<div class="page-title" id="settings-title">Configurações</div>
+							<div class="subtle">Personalize seus tempos e preferências</div>
+						</div>
+						<div class="subtle">Preferências</div>
+					</div>
+
+					<div style="margin-top:14px">
+						<div class="form-row">
+							<label>Tempo de trabalho</label>
+							<div>
+								<input type="range" id="work-time-slider" min="15" max="60" value="25" />
+								<div class="muted txt-center" id="work-time-display">25 min</div>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<label>Tempo de descanso</label>
+							<div>
+								<input type="range" id="break-time-slider" min="5" max="30" value="5" />
+								<div class="muted txt-center" id="break-time-display">5 min</div>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<label>Pausar atividade automaticamente</label>
+							<div class="toggle active" id="auto-pause-toggle"></div>
+						</div>
+
+						<div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end">
+							<button class="btn ghost" id="reset-settings">Restaurar padrão</button>
+							<button class="btn primary" id="save-settings">Salvar</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+		</main>
+	</div>
+
+	<!-- JavaScript -->
+	<script src="./app.js"></script>
+
+	<!-- ===== Modal (create/edit) using checkbox hack ===== -->
+	<input type="checkbox" id="modal-toggle" />
+	<div class="modal-backdrop">
+		<div class="modal">
+			<h2 id="modal-title">📝 Nova Atividade</h2>
+
+			<form>
+				<div class="form-group">
+					<label for="title">Título <span class="muted" style="font-weight:600">(obrigatório)</span></label>
+					<input id="title" type="text" placeholder="Ex.: Revisar POO - Herança" />
+				</div>
+
+				<div class="form-group">
+					<label for="desc">Descrição</label>
+					<textarea id="desc" rows="3" placeholder="Observações breves..."></textarea>
+				</div>
+
+				<div class="form-group" style="display:flex; gap:12px;">
+					<div style="flex:1">
+						<label for="cat">Categoria</label>
+						<select id="cat">
+							<option>Estudo</option>
+							<option>Trabalho</option>
+							<option>Pessoal</option>
+						</select>
+					</div>
+					<div style="width:140px;">
+						<label for="priority">Prioridade</label>
+						<select id="priority">
+							<option>Nenhuma</option>
+							<option>Alta</option>
+							<option>Média</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="modal-actions">
+					<label for="modal-toggle" class="btn ghost" style="cursor:pointer">Cancelar</label>
+					<button class="btn primary" type="submit">Salvar ✅</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</body>
+</html>
